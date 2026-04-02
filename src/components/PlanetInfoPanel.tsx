@@ -4,9 +4,10 @@ import type { Planet } from '../data/planets';
 interface PlanetInfoPanelProps {
   planet: Planet;
   activeIndex: number;
+  onReadMore: () => void;
 }
 
-export default function PlanetInfoPanel({ planet, activeIndex }: PlanetInfoPanelProps) {
+export default function PlanetInfoPanel({ planet, activeIndex, onReadMore }: PlanetInfoPanelProps) {
   return (
     <div className="absolute bottom-8 md:bottom-16 left-1/2 -translate-x-1/2 text-center z-10 w-full max-w-2xl px-4 md:px-6">
       <AnimatePresence mode="wait">
@@ -28,7 +29,10 @@ export default function PlanetInfoPanel({ planet, activeIndex }: PlanetInfoPanel
             {planet.description}
           </p>
 
-          <button className="text-[8px] md:text-[10px] tracking-[0.3em] text-[#e89c51] uppercase border-b border-[#e89c51] pb-1 hover:text-white hover:border-white transition-colors pl-[0.3em]">
+          <button
+            onClick={onReadMore}
+            className="text-[8px] md:text-[10px] tracking-[0.3em] text-[#e89c51] uppercase border-b border-[#e89c51] pb-1 hover:text-white hover:border-white transition-colors pl-[0.3em] cursor-pointer"
+          >
             READ MORE
           </button>
         </motion.div>

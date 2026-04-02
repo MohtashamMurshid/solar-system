@@ -4,17 +4,20 @@
  */
 
 import { useState, useEffect } from 'react';
+import { AnimatePresence } from 'motion/react';
 import { PLANETS } from './data/planets';
 import PlanetScene from './components/PlanetScene';
 import PlanetInfoPanel from './components/PlanetInfoPanel';
 import PlanetSidebar from './components/PlanetSidebar';
 import NextPlanetHint from './components/NextPlanetHint';
+import PlanetDetailView from './components/PlanetDetailView';
 
 const TRANSITION_DURATION_MS = 2200;
 
 export default function App() {
   const [activeIndex, setActiveIndex] = useState(7);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [showDetail, setShowDetail] = useState(false);
 
   useEffect(() => {
     setIsTransitioning(true);
@@ -59,9 +62,18 @@ export default function App() {
         />
       )}
 
-      <PlanetInfoPanel planet={activePlanet} activeIndex={activeIndex} />
+      <PlanetInfoPanel planet={activePlanet} activeIndex={activeIndex} onReadMore={() => setShowDetail(true)} />
 
       <PlanetSidebar planets={PLANETS} activeIndex={activeIndex} onSelect={setActiveIndex} />
+
+      <AnimatePresence>
+        {showDetail && (
+          <PlanetDetailView
+            planet={activePlanet}
+            onBack={() => setShowDetail(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
